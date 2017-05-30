@@ -5,7 +5,7 @@ package.path = package.path .. ";data/scripts/mods/Regenerative-Asteroids/?.lua"
 
 SectorGenerator = require ("SectorGenerator")
 Placer = require("placer")
-require("Config")
+require("RegenerativeAsteroidsConfig")
 
 local SectorTemplate = {}
 
@@ -86,7 +86,7 @@ function SectorTemplate.generate(player, seed, x, y)
     Sector():addScript("data/scripts/sector/neutralzone.lua")
 
     --Begin Added by RegenerativeAsteroids - Dirtyredz
-    if Config.NeutralZone then
+    if RegenerativeAsteroidsConfig.NeutralZone then
       Sector():addScript("data/scripts/sector/RegenerativeAsteroidsScript.lua")
     end
     --End Added by RegenerativeAsteroids - Dirtyredz

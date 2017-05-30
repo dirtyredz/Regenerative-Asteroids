@@ -12,7 +12,7 @@ require ("galaxy")
 
 --Begin Added by RegenerativeAsteroids - Dirtyredz
 package.path = package.path .. ";data/scripts/mods/Regenerative-Asteroids/?.lua"
-require("Config")
+require("RegenerativeAsteroidsConfig")
 --End Added by RegenerativeAsteroids - Dirtyredz
 
 
@@ -68,7 +68,7 @@ function SectorSpecifics:addTemplates()
     self:addTemplate("sectors/asteroidfield")
 
     --Begin Added by RegenerativeAsteroids - Dirtyredz
-    if Config.SectorGenerator == true then
+    if RegenerativeAsteroidsConfig.SectorGenerator == true then
       self:addTemplate("sectors/RegenerativeAsteroids")
     end
     --End Added by RegenerativeAsteroids - Dirtyredz
@@ -190,7 +190,7 @@ function SectorSpecifics:initialize(x, y, serverSeed)
     self.blocked = false
     self.gates = false
     self.dustyness = 0
-    self.name = x .. " : " .. y
+    self.name = x .. " " .. y
 
     local home = false
     self.regular, self.offgrid, self.blocked, home, self.dustyness = self:determineContent(x, y, serverSeed)
@@ -264,6 +264,11 @@ function SectorSpecifics:initialize(x, y, serverSeed)
         local i = selectByWeight(rand, templatesByWeight)
         self.generationTemplate = self.templates[i]
 
+        --Begin Added by RegenerativeAsteroids - Dirtyredz
+        if self.generationTemplate['CustomName'] ~= nil then
+          self.name = self.generationTemplate.CustomName
+        end
+        --End Added by RegenerativeAsteroids - Dirtyredz
     end
 end
 
